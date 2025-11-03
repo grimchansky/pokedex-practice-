@@ -1,0 +1,12 @@
+body {
+  background: linear-gradient(180deg, #f2f2f2 0%, #eef1f6 100%);
+  background-attachment: fixed;
+  color: #222;
+  min-height: 100vh;
+}
+
+#root {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}

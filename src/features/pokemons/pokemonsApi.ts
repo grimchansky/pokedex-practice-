@@ -25,21 +25,54 @@ export interface PokemonDetails {
 
 export const pokemonsApi = createApi({
   reducerPath: "pokemonsApi",
+  tagTypes: ["Pokemon", "PokemonList"],
   baseQuery: fetchBaseQuery({
     baseUrl: "https://pokeapi.co/api/v2/",
   }),
+  refetchOnFocus: true,
+  refetchOnReconnect: true,
+  keepUnusedDataFor: 300,
   endpoints: (build) => ({
     getPokemons: build.query<
-      PokemonListResponse,
+      PokemonListItem[],
       { offset?: number; limit?: number }
     >({
       query: ({ offset = 0, limit = 20 }) =>
         `pokemon?offset=${offset}&limit=${limit}`,
+      transformResponse: (response: PokemonListResponse) => response.results,
+      providesTags: (result) =>
+        result
+          ? [
+              ...result.map(({ name }) => ({
+                type: "Pokemon" as const,
+                id: name,
+              })),
+              { type: "PokemonList", id: "LIST" },
+            ]
+          : [{ type: "PokemonList", id: "LIST" }],
     }),
+
     getPokemonByName: build.query<PokemonDetails, string>({
       query: (name) => `pokemon/${name}`,
+      providesTags: (result, error, name) => [{ type: "Pokemon", id: name }],
+    }),
+    getPokemonSpecies: build.query<
+      { evolution_chain: { url: string } },
+      string
+    >({
+      query: (name) => `pokemon-species/${name}`,
+    }),
+
+    getEvolutionChain: build.query<any, string>({
+      query: (url) => url.replace("https://pokeapi.co/api/v2/", ""),
     }),
   }),
 });
 
-export const { useGetPokemonsQuery, useGetPokemonByNameQuery } = pokemonsApi;
+export const {
+  useGetPokemonsQuery,
+  useGetPokemonByNameQuery,
+  useLazyGetPokemonsQuery,
+  useGetPokemonSpeciesQuery,
+  useGetEvolutionChainQuery,
+} = pokemonsApi;

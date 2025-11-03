@@ -1,0 +1,128 @@
+.wrapper {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem;
+  margin-top: 2rem;
+  text-align: center;
+
+  h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: #333;
+  }
+
+  @media (max-width: 480px) {
+    padding: 1rem;
+    h3 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+  }
+}
+
+.chain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+
+  @media (max-width: 480px) {
+    gap: 1rem;
+  }
+}
+
+.arrow {
+  font-size: 1.8rem;
+  color: #999;
+  user-select: none;
+
+  @media (max-width: 480px) {
+    font-size: 1.2rem;
+  }
+}
+
+.stage {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.circle {
+  background: #f9f9f9;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.8rem;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.05);
+
+  @media (max-width: 480px) {
+    width: 90px;
+    height: 90px;
+  }
+}
+
+.image {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+
+  @media (max-width: 480px) {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.name {
+  text-transform: capitalize;
+  font-weight: 600;
+  color: #222;
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+
+  .id {
+    color: #777;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 0.9rem;
+  }
+}
+
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.type {
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.4rem;
+  text-transform: capitalize;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
