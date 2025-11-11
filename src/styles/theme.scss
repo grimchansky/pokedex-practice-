@@ -1,0 +1,50 @@
+:root {
+  --bg-main: #f6f7fb;
+  --bg-card: #ffffff;
+  --text-color: #222222;
+  --muted: #808080;
+  --accent: #ffcc01;
+  --surface: #f2f3f8;
+  --border: #e5e7eb;
+
+  --primary: #3b4cca;
+  --primary-hover: #2f3ca4;
+  --primary-active: #262e8f;
+  --success: #28a745;
+  --success-bg: #f8fff9;
+  --error: #e74c3c;
+  --warning: #ff9933;
+
+  --shadow-light: rgba(0, 0, 0, 0.08);
+  --shadow-medium: rgba(0, 0, 0, 0.1);
+  --shadow-strong: rgba(0, 0, 0, 0.15);
+}
+
+.dark {
+  --bg-main: #121212;
+  --bg-card: #1b1b1b;
+  --text-color: #eaeaea;
+  --muted: #a1a1a1;
+  --accent: #ffd633;
+  --surface: #191a1f;
+  --border: #2a2a2a;
+
+  --primary: #6577ff;
+  --primary-hover: #5061d4;
+  --primary-active: #3b4cca;
+  --success: #44d37a;
+  --success-bg: #18241c;
+  --error: #ff6b5b;
+  --warning: #ffb84d;
+
+  --shadow-light: rgba(0, 0, 0, 0.4);
+  --shadow-medium: rgba(0, 0, 0, 0.5);
+  --shadow-strong: rgba(0, 0, 0, 0.7);
+}
+
+html,
+body {
+  background: var(--bg-main);
+  color: var(--text-color);
+  transition: background 0.3s ease, color 0.3s ease;
+}

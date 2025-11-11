@@ -1,12 +1,12 @@
 import React from "react";
 import PokemonsList from "../../features/pokemons/PokemonsList";
+import styles from "./HomePage.module.scss";
 
 const HomePage: React.FC = () => {
   return (
-    <div>
-      <h1 style={{ textAlign: "center" }}>Pokédex</h1>
+    <main className={styles.container}>
       <PokemonsList />
-    </div>
+    </main>
   );
 };
 

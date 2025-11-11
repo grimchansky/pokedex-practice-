@@ -1,26 +1,33 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { pokemonsApi } from "../features/pokemons/pokemonsApi";
-import { persistReducer, persistStore } from "redux-persist";
-import storage from "redux-persist/es/storage";
+import { firestoreApi } from "../firebase/firestoreApi";
+import { teamApi } from "../firebase/teamApi";
 import authReducer from "../features/auth/authSlice";
+import { persistReducer, persistStore } from "redux-persist";
+import storage from "redux-persist/lib/storage";
 
 const persistConfig = {
-  key: "pokemonsApiCache",
+  key: "auth",
   storage,
-  whitelist: [pokemonsApi.reducerPath],
 };
 
-const persistedReducer = persistReducer(persistConfig, pokemonsApi.reducer);
+const persistedAuthReducer = persistReducer(persistConfig, authReducer);
 
 export const store = configureStore({
   reducer: {
-    [pokemonsApi.reducerPath]: persistedReducer,
-    auth: authReducer,
+    auth: persistedAuthReducer,
+    [pokemonsApi.reducerPath]: pokemonsApi.reducer,
+    [firestoreApi.reducerPath]: firestoreApi.reducer,
+    [teamApi.reducerPath]: teamApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: false,
-    }).concat(pokemonsApi.middleware),
+      immutableCheck: false,
+    })
+      .concat(pokemonsApi.middleware)
+      .concat(firestoreApi.middleware)
+      .concat(teamApi.middleware),
 });
 
 export const persistor = persistStore(store);

@@ -1,74 +1,194 @@
 .header {
-  background: #f5f5f5;
-  border-bottom: 1px solid #c9c9c9;
-  padding: 0.75rem 1.5rem;
+  background: var(--bg-card);
+  box-shadow: 0 2px 6px var(--shadow-light);
   position: sticky;
   top: 0;
-  z-index: 10;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  text-decoration: none;
-  color: #222;
-  font-weight: 700;
-  font-size: 1.3rem;
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: #0077ff;
-  }
-}
-
-.logoIcon {
-  height: 50px;
-  width: auto;
-  object-fit: contain;
+  z-index: 50;
 }
 
 .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   max-width: 1200px;
   margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  padding: 0.8rem 1.2rem;
 }
 
-.logo {
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  text-decoration: none;
-  color: #222;
-  transition: color 0.2s ease;
+.logoIcon {
+  height: 42px;
+  transition: transform 0.3s ease;
+}
 
-  &:hover {
-    color: #0077ff;
+.logoIcon:hover {
+  transform: scale(1.05);
+}
+
+.navDesktop {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+
+  @media (max-width: 768px) {
+    display: none;
   }
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
 }
 
 .navLink {
-  text-decoration: none;
-  color: #444;
   font-weight: 500;
-  font-size: 1rem;
-  transition: color 0.2s ease;
+  text-decoration: none;
+  color: var(--text-color);
+  position: relative;
+  transition: 0.3s;
 
   &:hover {
-    color: #0077ff;
+    color: var(--primary);
+  }
+
+  &.active {
+    color: var(--primary);
+    font-weight: 600;
   }
 }
 
-.active {
-  color: #0077ff;
-  font-weight: 600;
+.profileMenuWrap {
+  position: relative;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.avatarBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary);
+}
+
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: 48px;
+  background: var(--bg-card);
+  box-shadow: 0 4px 14px var(--shadow-medium);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  min-width: 160px;
+  overflow: hidden;
+  z-index: 60;
+
+  a,
+  button {
+    text-align: left;
+    padding: 0.7rem 1rem;
+    background: none;
+    border: none;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--text-color);
+
+    &:hover {
+      background: var(--surface);
+    }
+  }
+
+  button {
+    text-align: left;
+  }
+}
+
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 100;
+
+  span {
+    width: 24px;
+    height: 3px;
+    background: var(--text-color);
+    border-radius: 4px;
+    transition: 0.3s;
+  }
+
+  &.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  &.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  &.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  @media (max-width: 768px) {
+    display: flex;
+  }
+}
+
+.mobileNav {
+  display: none;
+
+  @media (max-width: 768px) {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: var(--bg-card);
+    box-shadow: 0 4px 14px var(--shadow-medium);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 0;
+    transform: translateY(-200%);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  a,
+  button {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    text-decoration: none;
+    color: var(--text-color);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+
+  &.open {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.rightSection {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mobileTheme {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
 }

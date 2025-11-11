@@ -17,21 +17,21 @@
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  background: #f8f8f8;
-  color: #333;
+  background: var(--surface);
+  color: var(--text-color);
   text-decoration: none;
   padding: 0.6rem 1.2rem;
   border-radius: 10px;
   font-weight: 600;
   font-size: 1rem;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 3px 8px var(--shadow-light);
   transition: all 0.2s ease;
   min-width: 180px;
 
   &:hover {
-    background: #ededed;
+    background: var(--bg-card);
     transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 4px 10px var(--shadow-medium);
   }
 
   @media (max-width: 480px) {
@@ -44,16 +44,16 @@
 .arrow {
   font-size: 1.2rem;
   font-weight: 700;
-  color: #666;
+  color: var(--muted);
   user-select: none;
 }
 
 .id {
-  color: #777;
+  color: var(--muted);
   font-size: 0.95rem;
 }
 
 .name {
   text-transform: capitalize;
-  color: #222;
+  color: var(--text-color);
 }

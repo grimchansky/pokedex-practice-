@@ -1,0 +1,50 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 90%;
+  margin: 0 auto;
+}
+
+.input {
+  width: 89%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  outline: none;
+  background-color: var(--bg-card);
+  border: 2px solid transparent;
+
+  &::placeholder {
+    color: var(--muted);
+  }
+}
+
+.loginInput {
+  border-color: var(--border);
+
+  &:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--primary) 25%, transparent);
+  }
+}
+
+.registerInput {
+  border-color: var(--success);
+  background-color: var(--success-bg);
+
+  &:focus {
+    border-color: var(--success);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--success) 25%, transparent);
+  }
+}
+
+.errorInput {
+  border-color: var(--error);
+}
+
+.errorText {
+  color: var(--error);
+  font-size: 0.8rem;
+  margin-top: 0.2rem;
+}

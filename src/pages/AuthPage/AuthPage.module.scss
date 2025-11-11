@@ -2,95 +2,177 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: calc(100vh - 80px);
-  background: #f6f8ff;
+  min-height: calc(100vh - 60px);
+  padding: 2rem;
+  background: var(--surface);
 }
 
 .card {
-  background: #fff;
-  padding: 2rem;
-  border-radius: 16px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: 400px;
-  text-align: center;
+  position: relative;
+  width: 450px;
+  height: 750px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px var(--shadow-medium);
+  background: url("/pokeball-minimalistic.webp") no-repeat center top;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transition: all 0.3s ease;
+
+  @media (max-width: 1024px) {
+    width: 400px;
+    height: 600px;
+  }
+
+  @media (max-width: 768px) {
+    width: 350px;
+    height: 550px;
+  }
+
+  @media (max-width: 480px) {
+    width: 90%;
+    height: 520px;
+    box-shadow: 0 5px 15px var(--shadow-light);
+  }
 }
 
-h2 {
-  font-size: 1.5rem;
-  margin-bottom: 1.2rem;
+.cardTitle {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-color);
+  z-index: 2;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: font-size 0.3s ease;
+
+  @media (max-width: 768px) {
+    font-size: 1.4rem;
+    top: 57%;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 1.2rem;
+    top: 55%;
+  }
+}
+
+.formBlock {
+  position: absolute;
+  bottom: 7rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85%;
+  border-radius: 16px;
+  padding: 20rem 25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.3s ease;
+
+  @media (max-width: 768px) {
+    bottom: 0;
+    width: 90%;
+    padding: 5rem 1.5rem 1.5rem;
+  }
+
+  @media (max-width: 480px) {
+    width: 92%;
+    padding: 4.5rem 1.2rem 1.2rem;
+  }
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
-  margin-bottom: 1rem;
-}
+  align-items: center;
+  width: 100%;
+  gap: 0.9rem;
 
-input {
-  padding: 0.75rem 1rem;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 1rem;
-  transition: border-color 0.2s;
-
-  &:focus {
-    outline: none;
-    border-color: #3b4cca;
+  @media (max-width: 480px) {
+    gap: 0.7rem;
   }
 }
 
 .submit {
-  background: #3b4cca;
+  background: var(--primary);
   color: #fff;
   border: none;
-  padding: 0.8rem;
-  border-radius: 8px;
+  padding: 0.8rem 1.6rem;
+  border-radius: 10px;
   font-size: 1rem;
-  font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s;
+  width: 100%;
+  transition: 0.25s ease;
 
   &:hover {
-    background: #2c39a2;
+    background: var(--primary-hover);
+  }
+
+  @media (max-width: 480px) {
+    font-size: 0.95rem;
+    padding: 0.7rem 1.3rem;
   }
 }
 
 .toggle {
-  background: transparent;
+  background: none;
   border: none;
-  color: #3b4cca;
+  color: var(--primary);
+  font-weight: 600;
+  margin-top: 1rem;
   cursor: pointer;
-  font-weight: 500;
-  font-size: 0.95rem;
-  transition: color 0.2s;
 
   &:hover {
-    color: #2c39a2;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 0.9rem;
+    margin-top: 0.7rem;
   }
 }
 
 .error {
-  color: #e74c3c;
+  color: var(--error);
   font-size: 0.9rem;
+
+  @media (max-width: 480px) {
+    font-size: 0.8rem;
+  }
 }
 
-.email {
-  font-weight: 600;
-  margin-bottom: 1rem;
-}
-
-.logout {
-  background: #e74c3c;
-  color: white;
-  padding: 0.7rem 1rem;
-  border: none;
-  border-radius: 8px;
+.googleButton {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
   cursor: pointer;
-  transition: background 0.2s;
+  font-weight: 600;
+  color: var(--text-color);
+  transition: all 0.25s ease;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
 
   &:hover {
-    background: #c0392b;
+    background: var(--surface);
+    box-shadow: 0 2px 6px var(--shadow-light);
   }
 }

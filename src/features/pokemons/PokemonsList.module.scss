@@ -5,6 +5,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  background: var(--surface);
+  min-height: calc(100vh - 60px);
 
   @media (max-width: 900px) {
     padding: 1.2rem;
@@ -15,12 +17,20 @@
   }
 }
 
+.title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  color: var(--text-color);
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 1rem;
   width: 100%;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 
   @media (max-width: 768px) {
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -38,35 +48,31 @@
   }
 }
 
-.infiniteTrigger {
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  @media (max-width: 480px) {
-    height: 50px;
-  }
+.loadingRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+  width: 100%;
+  margin-bottom: 1.5rem;
 }
 
-.loading {
-  font-size: 1rem;
-  color: #777;
-  animation: pulse 1.2s ease-in-out infinite;
-
-  @media (max-width: 480px) {
-    font-size: 0.9rem;
-  }
+.sentinel {
+  height: 1px;
+  width: 100%;
 }
 
-@keyframes pulse {
-  0% {
-    opacity: 0.6;
+.fadeIn {
+  opacity: 0;
+  animation: fadeIn 0.45s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
   }
-  50% {
+  to {
     opacity: 1;
-  }
-  100% {
-    opacity: 0.6;
+    transform: translateY(0);
   }
 }

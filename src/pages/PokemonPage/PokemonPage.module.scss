@@ -22,13 +22,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem; /* 🔹 мягкий зазор между секциями */
+  gap: 2rem;
 }
 
 .card {
-  background: linear-gradient(to bottom, #ffffff, #fafafa);
+  background: linear-gradient(to bottom, var(--bg-card), var(--surface));
   border-radius: 20px;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 24px var(--shadow-light);
   overflow: hidden;
   text-align: center;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -38,7 +38,7 @@
 
   &:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 30px var(--shadow-medium);
   }
 
   @media (max-width: 480px) {
@@ -50,13 +50,13 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(90deg, #ff9933, #ffcc33);
+  background: linear-gradient(90deg, var(--warning), var(--accent));
   padding: 0.8rem 1rem;
   border-radius: 12px;
   margin-bottom: 1.2rem;
   color: #fff;
   text-transform: capitalize;
-  box-shadow: inset 0 -2px rgba(0, 0, 0, 0.1);
+  box-shadow: inset 0 -2px var(--shadow-inner);
 }
 
 .name {
@@ -82,12 +82,12 @@
   justify-content: center;
   align-items: center;
   margin: 1rem auto;
-  background: #f9f9f9;
-  border: 3px solid #eee;
+  background: var(--surface);
+  border: 3px solid var(--border);
   border-radius: 16px;
   width: 160px;
   height: 160px;
-  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.05);
+  box-shadow: inset 0 0 8px var(--shadow-light);
 
   @media (max-width: 480px) {
     width: 120px;
@@ -107,18 +107,18 @@
 }
 
 .stats {
-  background: #fff;
+  background: var(--bg-card);
   margin: 1rem 0;
   padding: 1rem;
   border-radius: 12px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 3px 10px var(--shadow-light);
 
   p {
     margin: 0.3rem 0;
     font-size: 0.95rem;
 
     b {
-      color: #0048ff;
+      color: var(--primary);
       margin-right: 4px;
     }
   }
@@ -135,7 +135,7 @@
   h4 {
     margin-bottom: 0.5rem;
     font-weight: 600;
-    color: #333;
+    color: var(--text-color);
   }
 
   span {
@@ -147,20 +147,20 @@
     font-size: 0.9rem;
     color: #fff;
     font-weight: 500;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 8px var(--shadow-light);
   }
 }
 
 .abilities {
-  background: #fff;
+  background: var(--bg-card);
   margin: 1rem 0;
   padding: 1rem;
   border-radius: 12px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 3px 10px var(--shadow-light);
 
   h4 {
     margin-bottom: 0.5rem;
-    color: #333;
+    color: var(--text-color);
   }
 
   ul {
@@ -170,7 +170,7 @@
 
     li {
       text-transform: capitalize;
-      color: #444;
+      color: var(--text-color);
       margin: 0.2rem 0;
     }
   }
@@ -179,16 +179,16 @@
 .backLink {
   display: inline-block;
   margin-top: 1.5rem;
-  color: #0077ff;
+  color: var(--primary);
   text-decoration: none;
   font-weight: 600;
-  border: 2px solid #0077ff;
+  border: 2px solid var(--primary);
   border-radius: 8px;
   padding: 0.4rem 0.8rem;
   transition: 0.25s ease;
 
   &:hover {
-    background: #0077ff;
+    background: var(--primary);
     color: #fff;
   }
 
@@ -197,15 +197,17 @@
     padding: 0.3rem;
   }
 }
+
 .sidebar {
-  background: #fdfdfd;
+  background: var(--bg-card);
   border-radius: 16px;
   padding: 1.5rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 12px var(--shadow-light);
 
   h3 {
     margin-bottom: 1rem;
     font-weight: 600;
+    color: var(--text-color);
   }
 
   @media (max-width: 900px) {
@@ -218,7 +220,6 @@
   flex-direction: column;
   gap: 0.75rem;
 
-  /* убираем подчеркивание у ссылок */
   a {
     text-decoration: none;
     color: inherit;
@@ -236,11 +237,11 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  background: #fff;
+  background: var(--bg-card);
   border-radius: 0 12px 12px 0;
   padding: 0.6rem 0.8rem;
   text-decoration: none;
-  color: #333;
+  color: var(--text-color);
   transition: all 0.25s ease;
   position: relative;
   overflow: hidden;
@@ -249,7 +250,7 @@
     width: 45px;
     height: 45px;
     object-fit: contain;
-    background: #f4f4f4;
+    background: var(--surface);
     border-radius: 50%;
     padding: 4px;
   }
@@ -260,7 +261,7 @@
   }
 
   &:hover {
-    background: #eef5ff;
+    background: var(--surface-hover);
     transform: translateX(4px);
   }
 
@@ -282,14 +283,14 @@
 
     &:hover {
       transform: none;
-      background: #f7faff;
+      background: var(--surface);
     }
   }
 }
 
 .active {
-  background: linear-gradient(90deg, #0077ff, #4dc9ff);
-  color: white;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  color: #fff;
   border-radius: 0 20px 20px 0;
 
   img {
@@ -313,8 +314,49 @@
 
   @media (max-width: 480px) {
     border-radius: 12px;
+
     &::before {
       display: none;
     }
   }
+}
+
+.teamButton {
+  display: inline-block;
+  margin: 1rem 0;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  width: 100%;
+  max-width: 220px;
+  font-size: 0.95rem;
+}
+
+.add {
+  background: var(--primary);
+  color: #fff;
+
+  &:hover {
+    background: var(--primary-hover);
+  }
+}
+
+.remove {
+  background: var(--error);
+  color: #fff;
+
+  &:hover {
+    background: color-mix(in srgb, var(--error) 90%, black);
+  }
+}
+
+.teamButton:disabled {
+  background: var(--muted);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
 }
